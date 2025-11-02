@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Input Prediction - Project VOICE 風</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>RAG Input Prediction</h1>
+            <p class="subtitle">Powered by Gemini API, ruri-v3-30m & FAISS</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Stats Panel -->
+            <div class="stats-panel">
+                <div class="stat-item">
+                    <span class="stat-label">保存済み文章数</span>
+                    <span class="stat-value" id="totalTexts">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">ベクトルDB サイズ</span>
+                    <span class="stat-value" id="indexSize">0</span>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-section">
+                <label for="textInput" class="input-label">文章を入力してください</label>
+                <textarea
+                    id="textInput"
+                    class="text-input"
+                    placeholder="ここに文章を入力すると、AIが続きを予測します..."
+                    rows="4"
+                ></textarea>
+                <div class="input-controls">
+                    <button id="predictBtn" class="btn btn-primary">
+                        <span class="btn-icon">🔮</span>
+                        続きを予測
+                    </button>
+                    <button id="saveBtn" class="btn btn-secondary" disabled>
+                        <span class="btn-icon">💾</span>
+                        保存
+                    </button>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="useContext" checked>
+                        過去の入力を参照
+                    </label>
+                </div>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="loadingIndicator" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <span>予測中...</span>
+            </div>
+
+            <!-- Suggestions Panel -->
+            <div id="suggestionsPanel" class="suggestions-panel" style="display: none;">
+                <h3 class="suggestions-title">予測候補</h3>
+                <div id="suggestionsList" class="suggestions-list"></div>
+            </div>
+
+            <!-- Context Panel -->
+            <div id="contextPanel" class="context-panel" style="display: none;">
+                <h4 class="context-title">参照された過去の入力</h4>
+                <div id="contextList" class="context-list"></div>
+            </div>
+
+            <!-- Message Area -->
+            <div id="messageArea" class="message-area" style="display: none;"></div>
+
+            <!-- Saved Texts Section -->
+            <div class="history-section">
+                <h3 class="history-title">保存済み文章</h3>
+                <div id="historyList" class="history-list">
+                    <p class="empty-state">まだ保存された文章がありません</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Inspired by Google Project VOICE | Built with FastAPI, Gemini API, ruri-v3-30m & FAISS</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
