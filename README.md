@@ -220,10 +220,6 @@ PORT=8080 python main.py
 - **GPU対応**: GPUを使用する場合、requirements.txt の `faiss-cpu` を `faiss-gpu` に変更
 - **モデルキャッシュ**: 一度ダウンロードされたモデルは `~/.cache/huggingface/` にキャッシュされます
 
-## ライセンス
-
-このプロジェクトは MIT ライセンスの下で公開されています。
-
 ## 参考
 
 - [Google Project VOICE](https://github.com/google/project-voice)
