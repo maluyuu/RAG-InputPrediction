@@ -14,7 +14,7 @@ Google の **Project VOICE** にインスパイアされた、LLM と RAG 技術
 
 ### バックエンド
 - **FastAPI**: 高速なPython Webフレームワーク
-- **Gemini API (gemini-2.0-flash-exp)**: テキスト生成
+- **Gemini API (gemini-2.0-flash)**: テキスト生成
 - **ruri-v3-30m**: 日本語埋め込みモデル (256次元, 最大8192トークン)
 - **FAISS**: Facebook製の高速ベクトル類似検索ライブラリ
 - **Transformers**: Hugging Face のモデル統合
@@ -190,7 +190,7 @@ ruri-v3-30m は名古屋大学が開発した日本語特化の埋め込みモ�
 
 ### Gemini API
 
-- **モデル**: gemini-2.0-flash-exp (高速・効率的)
+- **モデル**: gemini-2.0-flash (高速・効率的)
 - **パラメータ**:
   - Temperature: 0.7
   - Top-p: 0.95
